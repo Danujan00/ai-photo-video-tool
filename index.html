@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AI Photo to Video</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+body{
+font-family: Arial;
+margin:0;
+background: linear-gradient(135deg,#1a1a2e,#16213e);
+color:white;
+text-align:center;
+}
+
+header{
+padding:60px 20px;
+}
+
+h1{
+font-size:42px;
+}
+
+p{
+opacity:0.8;
+}
+
+.container{
+max-width:800px;
+margin:auto;
+padding:20px;
+}
+
+.upload-box{
+background:white;
+color:black;
+padding:30px;
+border-radius:10px;
+margin-top:30px;
+}
+
+input,textarea{
+width:100%;
+padding:10px;
+margin-top:10px;
+margin-bottom:15px;
+border-radius:5px;
+border:1px solid #ccc;
+}
+
+button{
+background:#ff4c60;
+color:white;
+border:none;
+padding:15px;
+width:100%;
+font-size:16px;
+border-radius:6px;
+cursor:pointer;
+}
+
+button:hover{
+background:#ff2e45;
+}
+
+.preview{
+margin-top:20px;
+}
+
+.preview img{
+max-width:200px;
+border-radius:10px;
+}
+
+.demo{
+margin-top:40px;
+}
+
+video{
+width:100%;
+border-radius:10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Turn Your Photo Into a Video 🎥</h1>
+<p>Upload any image and we will transform it into a stunning AI video.</p>
+</header>
+
+<div class="container">
+
+<div class="demo">
+
+<h2>Example</h2>
+
+<video controls autoplay muted loop>
+<source src="demo.mp4" type="video/mp4">
+</video>
+
+<p>This is an example of how a photo can become a video.</p>
+
+</div>
+
+<div class="upload-box">
+
+<h2>Submit Your Photo</h2>
+
+<form action="https://formsubmit.co/tmlnilavan00@gmail.com" method="POST" enctype="multipart/form-data">
+
+<label>Your Name</label>
+<input type="text" name="name" required>
+
+<label>Email</label>
+<input type="email" name="email" required>
+
+<label>Phone Number</label>
+<input type="tel" name="phone" required>
+
+<label>Upload Photo</label>
+<input type="file" name="photo" accept="image/*" required onchange="previewImage(event)">
+
+<div class="preview">
+<img id="preview">
+</div>
+
+<label>What type of video do you want?</label>
+<textarea name="details" placeholder="Example: animation, cinematic, talking avatar..."></textarea>
+
+<button type="submit">Create My Video</button>
+
+<input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="_subject" value="New Image to Video Order">
+
+</form>
+
+</div>
+
+</div>
+
+<script>
+
+function previewImage(event){
+const reader = new FileReader();
+
+reader.onload = function(){
+const output = document.getElementById('preview');
+output.src = reader.result;
+}
+
+reader.readAsDataURL(event.target.files[0]);
+}
+
+</script>
+
+</body>
+</html>
